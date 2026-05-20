@@ -1,0 +1,42 @@
+<form class="panel form-panel" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+  <div class="form-head">
+    <div>
+      <p class="eyebrow">ATS optimizer</p>
+      <h2>Match resume to job description</h2>
+    </div>
+    <span class="quota-chip"><i data-lucide="gauge"></i>{{ usage.optimizations }} / {{ active_plan.optimizations_per_month }}</span>
+  </div>
+
+  <label>
+    Target role
+    <input name="role_title" type="text" placeholder="Senior Python Developer" value="{{ request.form.get('role_title', '') }}">
+  </label>
+
+  <label>
+    Company targeting
+    <select name="target_company">
+      {% for company in company_profiles %}
+        <option value="{{ company.id }}" {% if request.form.get('target_company', 'maang') == company.id %}selected{% endif %}>
+          {{ company.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Resume file
+    <input name="resume_file" type="file" accept=".pdf,.docx,.txt,.md">
+  </label>
+
+  <label>
+    Or paste resume text
+    <textarea name="resume_text" rows="8" placeholder="Paste your resume text here when you do not want to upload a file.">{{ request.form.get('resume_text', '') }}</textarea>
+  </label>
+
+  <label>
+    Job description
+    <textarea name="job_description" rows="10" required placeholder="Paste the full job description here.">{{ request.form.get('job_description', '') }}</textarea>
+  </label>
+
+  <button class="button button-primary" type="submit">Analyze and Generate</button>
+</form>

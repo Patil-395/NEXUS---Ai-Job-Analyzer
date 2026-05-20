@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Plans - Ai Job Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-head shell">
+  <div>
+    <p class="eyebrow">Pricing</p>
+    <h1>USD plans for job seekers, power users, and placement teams.</h1>
+    <p class="lede">Dollar-based pricing for ATS optimization, MAANG targeting, application queues, and analytics.</p>
+  </div>
+  <div class="usage-card">
+    <span>Active plan</span>
+    <strong>{{ active_plan.name }}</strong>
+    <small>{{ active_plan.price }}</small>
+  </div>
+</section>
+
+<section class="shell pricing-grid">
+  {% for plan in plans %}
+    <article class="price-card {% if plan.id == active_plan.id %}price-card-active{% endif %}">
+      {% if plan.badge %}
+        <span class="badge">{{ plan.badge }}</span>
+      {% endif %}
+      <h2>{{ plan.name }}</h2>
+      <p>{{ plan.summary }}</p>
+      <div class="price">{{ plan.price }}</div>
+      <dl class="quota-list">
+        <div>
+          <dt>Resume optimizations</dt>
+          <dd>{{ plan.optimizations_per_month }}/mo</dd>
+        </div>
+        <div>
+          <dt>Automation runs</dt>
+          <dd>{{ plan.automations_per_month }}/mo</dd>
+        </div>
+      </dl>
+      <ul class="feature-list">
+        {% for feature in plan.features %}
+          <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+      <form action="{{ url_for('select_plan', plan_id=plan.id) }}" method="post">
+        <button class="button {% if plan.id == active_plan.id %}button-ghost{% else %}button-primary{% endif %}" type="submit">
+          {% if plan.id == active_plan.id %}<i data-lucide="check"></i>Current Plan{% else %}<i data-lucide="credit-card"></i>Choose {{ plan.name }} - {{ plan.price }}{% endif %}
+        </button>
+      </form>
+    </article>
+  {% endfor %}
+</section>
+
+<section class="shell business-section">
+  <div>
+    <p class="eyebrow">Payment strategy</p>
+    <h2>Dollar pricing, checkout ready</h2>
+  </div>
+  <div class="business-points">
+    <p><strong>Free</strong> validates demand with a few high-value packets.</p>
+    <p><strong>Pro</strong> sells consistency to active job seekers at {{ plans[1].price }}.</p>
+    <p><strong>Max</strong> supports coaches and placement teams at {{ plans[2].price }}.</p>
+  </div>
+</section>
+{% endblock %}

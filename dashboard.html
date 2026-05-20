@@ -1,0 +1,99 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Dashboard - Ai Job Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-head shell">
+  <div>
+    <p class="eyebrow">Dashboard</p>
+    <h1>ATS application workspace</h1>
+    <p class="lede">Match the resume against a JD, build keyword coverage, and generate a recruiter-ready packet.</p>
+  </div>
+  <div class="usage-card">
+    <span>{{ active_plan.name }} plan</span>
+    <strong>{{ usage.optimizations }} / {{ active_plan.optimizations_per_month }}</strong>
+    <small>resume optimizations used this month</small>
+  </div>
+</section>
+
+<section class="shell analytics-section" aria-label="Analytics overview">
+  <div class="section-title">
+    <p class="eyebrow">High-definition analytics</p>
+    <h2>Pipeline intelligence</h2>
+  </div>
+  <div class="analytics-grid">
+    <article class="analytics-card">
+      <span>Total packets</span>
+      <strong>{{ analytics.total_packets }}</strong>
+      <small>ATS analyses created</small>
+    </article>
+    <article class="analytics-card">
+      <span>Average match</span>
+      <strong>{{ "%.0f"|format(analytics.average_match_score * 100) }}%</strong>
+      <small>across all packets</small>
+    </article>
+    <article class="analytics-card">
+      <span>Best match</span>
+      <strong>{{ "%.0f"|format(analytics.best_match_score * 100) }}%</strong>
+      <small>{{ analytics.strongest_role }}</small>
+    </article>
+    <article class="analytics-card">
+      <span>Automation runs</span>
+      <strong>{{ analytics.automation_runs }}</strong>
+      <small>prepared queues</small>
+    </article>
+  </div>
+</section>
+
+<section class="shell work-grid">
+  {% include "_optimizer_form.html" %}
+
+  <aside class="side-stack">
+    <section class="panel">
+      <p class="eyebrow">Export & Charts</p>
+      <h2>Data Export</h2>
+      <div class="export-actions">
+        <a href="{{ url_for('export_excel') }}" class="button">Download Excel</a>
+        <a href="{{ url_for('chart_match_scores') }}" class="button">Match Scores Chart</a>
+        <a href="{{ url_for('chart_company_breakdown') }}" class="button">Company Breakdown</a>
+        <a href="{{ url_for('chart_usage_trend') }}" class="button">Usage Trend</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">MAANG targeting</p>
+      <h2>Company profiles</h2>
+      <div class="company-list">
+        {% for company in company_profiles %}
+          {% if company.id != "general" %}
+            <div>
+              <strong>{{ company.name }}</strong>
+              <span>{{ company.signal }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">History</p>
+      <h2>Recent analyses</h2>
+      {% if recent_analyses %}
+        <div class="history-list">
+          {% for item in recent_analyses %}
+            <a class="history-item" href="{{ url_for('result', analysis_id=item.id) }}">
+              <span>
+                <strong>{{ item.role_title }}</strong>
+                <small>{{ item.target_company|title }} - {{ item.created_at }}</small>
+              </span>
+              <b>{{ "%.0f"|format(item.match_score * 100) }}%</b>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">No analyses yet. Your first one will show here.</p>
+      {% endif %}
+    </section>
+  </aside>
+</section>
+{% endblock %}

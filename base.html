@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ai Job Analyzer{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Ai Job Analyzer home">
+        <span class="brand-mark">AJ</span>
+        <span>
+          <strong>Ai Job Analyzer</strong>
+          <small>MAANG-ready ATS platform</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="{{ url_for('dashboard') }}"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="{{ url_for('automation') }}"><i data-lucide="workflow"></i>Automation</a>
+        <a href="{{ url_for('plans') }}"><i data-lucide="badge-dollar-sign"></i>Plans</a>
+      </nav>
+      <div class="usage-pill" aria-label="Current plan usage">
+        <span>{{ active_plan.name }}</span>
+        <strong>{{ usage.optimizations }}/{{ active_plan.optimizations_per_month }}</strong>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <span>Ai Job Analyzer</span>
+      <span>ATS packets, automation queues, and plan-based usage controls.</span>
+    </footer>
+  </body>
+</html>

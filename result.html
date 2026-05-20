@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Application Packet - Ai Job Analyzer{% endblock %}
+
+{% block content %}
+<section class="page-head shell">
+  <div>
+    <p class="eyebrow">Application packet</p>
+    <h1>{{ analysis.role_title }}</h1>
+    <p class="lede">{{ company_profile.name }} targeting. {{ ats_advice.label }}. {{ ats_advice.priority }}.</p>
+  </div>
+  <div class="score-card">
+    <span>Match score</span>
+    <strong>{{ "%.0f"|format(analysis.match_score * 100) }}%</strong>
+  </div>
+</section>
+
+<section class="shell result-grid">
+  <section class="panel">
+    <div class="form-head">
+      <div>
+        <p class="eyebrow">ATS strategy</p>
+        <h2>Keyword coverage</h2>
+      </div>
+      <a class="button button-ghost" href="{{ url_for('automation', keywords=(matched_keywords[:8] | join(' '))) }}"><i data-lucide="workflow"></i>Prepare Automation</a>
+    </div>
+
+    <div class="advice-grid">
+      {% for recommendation in ats_advice.recommendations %}
+        <p>{{ recommendation }}</p>
+      {% endfor %}
+    </div>
+
+    <h3>Matched keywords</h3>
+    <div class="chip-list">
+      {% for keyword in matched_keywords %}
+        <span>{{ keyword }}</span>
+      {% else %}
+        <em>No strong matched keywords found yet.</em>
+      {% endfor %}
+    </div>
+
+    <h3>Keyword opportunities</h3>
+    <div class="chip-list chip-list-warm">
+      {% for keyword in missing_keywords %}
+        <span>{{ keyword }}</span>
+      {% else %}
+        <em>No major keyword gaps found.</em>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel doc-panel">
+    <div class="doc-toolbar">
+      <div>
+        <p class="eyebrow">Optimized resume</p>
+        <h2>ATS resume draft</h2>
+      </div>
+      <div class="toolbar-actions">
+        <button class="icon-button" type="button" data-copy-target="optimized-resume" title="Copy optimized resume"><i data-lucide="copy"></i>Copy</button>
+        <a class="icon-button" href="{{ url_for('download', kind='resume', analysis_id=analysis.id) }}" title="Download optimized resume"><i data-lucide="download"></i>Save</a>
+      </div>
+    </div>
+    <pre id="optimized-resume">{{ optimized_resume }}</pre>
+  </section>
+
+  <section class="panel doc-panel">
+    <div class="doc-toolbar">
+      <div>
+        <p class="eyebrow">Cover letter</p>
+        <h2>Recruiter note</h2>
+      </div>
+      <div class="toolbar-actions">
+        <button class="icon-button" type="button" data-copy-target="cover-letter" title="Copy cover letter"><i data-lucide="copy"></i>Copy</button>
+        <a class="icon-button" href="{{ url_for('download', kind='cover', analysis_id=analysis.id) }}" title="Download cover letter"><i data-lucide="download"></i>Save</a>
+      </div>
+    </div>
+    <pre id="cover-letter">{{ cover_letter }}</pre>
+  </section>
+</section>
+{% endblock %}

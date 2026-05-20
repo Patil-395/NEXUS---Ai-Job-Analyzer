@@ -1,0 +1,28 @@
+﻿from __future__ import annotations
+
+from dataclasses import dataclass
+
+from utils.logger import get_logger
+
+
+LOGGER = get_logger(__name__)
+
+
+@dataclass(frozen=True)
+class LinkedInSearchCriteria:
+    keywords: str
+    location: str = ""
+    easy_apply_only: bool = True
+    max_applications: int = 10
+
+
+class LinkedInAutomation:
+    def apply_to_jobs(self, criteria: LinkedInSearchCriteria) -> None:
+        LOGGER.info(
+            "LinkedIn automation placeholder: keywords=%s location=%s easy_apply=%s max=%s",
+            criteria.keywords,
+            criteria.location,
+            criteria.easy_apply_only,
+            criteria.max_applications,
+        )
+        LOGGER.info("Add Playwright selectors after confirming the live LinkedIn flow.")
